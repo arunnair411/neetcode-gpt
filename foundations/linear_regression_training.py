@@ -1,6 +1,5 @@
 import numpy as np
 from numpy.typing import NDArray
-import pdb
 
 
 class Solution:
@@ -14,21 +13,20 @@ class Solution:
     learning_rate = 0.01
 
     def train_model(
-        self, 
-        X: NDArray[np.float64], 
-        Y: NDArray[np.float64], 
-        num_iterations: int, 
+        self,
+        X: NDArray[np.float64],
+        Y: NDArray[np.float64],
+        num_iterations: int,
         initial_weights: NDArray[np.float64]
     ) -> NDArray[np.float64]:
-
-        # you will need to call get_derivative() for each weight
-        # and update each one separately based on the learning rate!
-        # return np.round(your_answer, 5)
-        weights = initial_weights
+        # For each iteration:
+        #   1. Compute predictions with get_model_prediction(X, weights)
+        #   2. For each weight index j, compute gradient with get_derivative()
+        #   3. Update: weights[j] -= learning_rate * gradient
+        # Return np.round(final_weights, 5)
+        w = initial_weights
         for _ in range(num_iterations):
-            weight_update = np.zeros_like(weights)
-            model_predictions = self.get_model_prediction(X, weights)            
-            for weight_idx in range(len(weights)):
-                weight_update[weight_idx] = self.get_derivative(model_predictions, Y, len(X), X, weight_idx)
-            weights -= self.learning_rate * weight_update
-        return np.round(weights, 5)
+            pred = self.get_model_prediction(X, w)
+            for j in range(len(w)):
+                w[j] -= self.learning_rate * self.get_derivative(pred, Y, len(X), X, j)
+        return np.round(w, 5)
