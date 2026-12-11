@@ -19,3 +19,4 @@ class Solution:
         y_hat = sigmoid(z)
         error_signal = (y_hat - y_true) * y_hat * (1 - y_hat)
         return (np.round(error_signal * x, 5), np.round(error_signal * 1, 5))
+        # See derivation in notes...
